@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "Fitness Tracker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": { "method": "GET", "url": "http://localhost:3000/api/users" },
+          "description": "Returns a list of all users."
+        },
+        {
+          "name": "Get User By ID",
+          "request": { "method": "GET", "url": "http://localhost:3000/api/users/1" },
+          "description": "Returns a single user by ID, including their workouts. Returns 404 if not found."
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/users",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Juan dela Cruz\",\n  \"email\": \"juan@example.com\",\n  \"age\": 22\n}" }
+          },
+          "description": "Creates a new user. Requires name and email. Returns 201 on success, 400 if fields are missing."
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:3000/api/users/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"age\": 23\n}" }
+          },
+          "description": "Updates an existing user by ID. Returns 404 if not found."
+        },
+        {
+          "name": "Delete User",
+          "request": { "method": "DELETE", "url": "http://localhost:3000/api/users/1" },
+          "description": "Deletes a user by ID. Returns 404 if not found."
+        }
+      ]
+    },
+    {
+      "name": "Workouts",
+      "item": [
+        {
+          "name": "Get All Workouts",
+          "request": { "method": "GET", "url": "http://localhost:3000/api/workouts" },
+          "description": "Returns all workouts including the associated user."
+        },
+        {
+          "name": "Get Workout By ID",
+          "request": { "method": "GET", "url": "http://localhost:3000/api/workouts/1" },
+          "description": "Returns a single workout including its user and all exercises. Returns 404 if not found."
+        },
+        {
+          "name": "Create Workout",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/workouts",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Morning Push Day\",\n  \"date\": \"2025-05-01\",\n  \"durationMinutes\": 60,\n  \"notes\": \"Felt great today!\",\n  \"userId\": 1\n}" }
+          },
+          "description": "Creates a new workout for a user. Requires title, date, durationMinutes, and userId. Returns 201 on success."
+        },
+        {
+          "name": "Update Workout",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:3000/api/workouts/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"durationMinutes\": 75\n}" }
+          },
+          "description": "Updates an existing workout by ID. Returns 404 if not found."
+        },
+        {
+          "name": "Delete Workout",
+          "request": { "method": "DELETE", "url": "http://localhost:3000/api/workouts/1" },
+          "description": "Deletes a workout by ID. Returns 404 if not found."
+        },
+        {
+          "name": "Add Exercise to Workout",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/workouts/1/exercises/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"sets\": 3,\n  \"reps\": 10,\n  \"weightKg\": 60\n}" }
+          },
+          "description": "Adds an exercise to a workout (many-to-many). Optionally include sets, reps, and weightKg. Returns 404 if either record is not found."
+        },
+        {
+          "name": "Remove Exercise from Workout",
+          "request": { "method": "DELETE", "url": "http://localhost:3000/api/workouts/1/exercises/1" },
+          "description": "Removes an exercise from a workout. Returns 404 if either record is not found."
+        }
+      ]
+    },
+    {
+      "name": "Exercises",
+      "item": [
+        {
+          "name": "Get All Exercises",
+          "request": { "method": "GET", "url": "http://localhost:3000/api/exercises" },
+          "description": "Returns a list of all exercises."
+        },
+        {
+          "name": "Get Exercise By ID",
+          "request": { "method": "GET", "url": "http://localhost:3000/api/exercises/1" },
+          "description": "Returns a single exercise including all workouts it appears in. Returns 404 if not found."
+        },
+        {
+          "name": "Create Exercise",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/exercises",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Bench Press\",\n  \"muscleGroup\": \"Chest\",\n  \"description\": \"Barbell bench press on a flat bench.\"\n}" }
+          },
+          "description": "Creates a new exercise. Requires name and muscleGroup. Returns 201 on success."
+        },
+        {
+          "name": "Update Exercise",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:3000/api/exercises/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"description\": \"Updated description.\"\n}" }
+          },
+          "description": "Updates an existing exercise by ID. Returns 404 if not found."
+        },
+        {
+          "name": "Delete Exercise",
+          "request": { "method": "DELETE", "url": "http://localhost:3000/api/exercises/1" },
+          "description": "Deletes an exercise by ID. Returns 404 if not found."
+        }
+      ]
+    }
+  ]
+}
